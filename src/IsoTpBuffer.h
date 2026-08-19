@@ -4,6 +4,9 @@
 #include "Utils.h"
 #include "CanBusSender.h"
 
+#include <mutex>
+#include <condition_variable>
+
 // Objects of this class are capable of holding an entire "long" application message
 // fragmented into a number of 8-byte CANbus frames. When a complete message is buffered,
 // it can be retrieved at once.
@@ -24,6 +27,14 @@ class IsoTpBuffer
     uint                rxBuffPosition;
     uint                rxFrameCount;
     uint                rxBytesToReceive;
+
+    // Flow-control and synchronization (thread-safety)
+    std::mutex                 rxMutex;
+    std::condition_variable    fcCond;
+    bool                       fcReceived;
+    uint                       fcBlockSize;           // BS from FC (number of consecutive frames allowed)
+    uint                       fcSeparationTimeMs;   // STmin from FC in milliseconds
+    uint                       framesSentSinceFC;
 
     // Helper method to encode long messages
     uint                EncodeMultiFrameMessage(byte* src, uint len, CanBusSender& sender);
