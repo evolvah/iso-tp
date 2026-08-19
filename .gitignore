@@ -1,0 +1,28 @@
+# Ignore generated binaries and build artifacts
+# Executables
+*.exe
+*.out
+*.elf
+*.bin
+
+# Project-specific test executables
+unit-tests
+test-CanBusBuffer
+
+# Object files and libraries
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dylib
+*.dll
+
+# Build directories
+/build/
+/bin/
+/obj/
+
+# Core and logs
+core
+*.log
